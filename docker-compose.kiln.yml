@@ -33,7 +33,7 @@ services:
     build:
       context: .
       dockerfile: agent/Dockerfile
-    image: agent-kiln-worker:latest
+    image: ${DOCKERHUB_USERNAME}/kiln-worker:${KILN_IMAGE_TAG:?defina KILN_IMAGE_TAG no .env}
     command: ["python", "-m", "worker.kiln_worker"]
     restart: unless-stopped
     user: "10001:10001"     # mesmo uid do sandbox: arquivos do volume ficam gravaveis pelos dois
