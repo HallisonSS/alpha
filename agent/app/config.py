@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     worker_consumer: str = ""
     stream_maxlen: int = 10000
 
-    llm_provider: str = "auto"  # ollama | openai | auto
+    llm_provider: str = "ollama"  # ollama | openai | auto
     llm_fallback: bool = True
     llm_timeout: float = 60.0
     ollama_url: str = "http://host.docker.internal:11434"
