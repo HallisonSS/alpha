@@ -28,7 +28,14 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks: [assist]
-
+    
+  kiln-egress-proxy:
+    image: ubuntu/squid:latest
+    restart: unless-stopped
+    volumes:
+      - ./kiln-sandbox/squid.conf:/etc/squid/squid.conf:ro
+    networks: [kiln_egress, assist]   # kiln_egress: lado do sandbox; assist: lado com internet
+    
   kiln-worker:    
     build:
       context: .
