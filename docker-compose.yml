@@ -86,6 +86,7 @@ services:
 
   agent-worker:
     <<: *agent-common
+    build: !reset null
     command:
       - python
       - -m
