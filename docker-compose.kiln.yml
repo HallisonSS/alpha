@@ -76,7 +76,6 @@ volumes:
 
 networks:
   kiln_egress:
-    name: kiln_egress
     external: true
 
 # Egress controlada SOMENTE para instalar dependencias. Crie uma vez no host:
