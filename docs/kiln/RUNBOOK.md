@@ -8,7 +8,7 @@
 # 3) dependencias: acrescente requirements-kiln.txt ao agent/requirements.txt
 # 4) rede de egress e imagem do sandbox
 docker network create kiln_egress
-docker build -t kiln-sandbox:latest kiln-sandbox/
+docker build -t kiln_sandbox:latest kiln_sandbox/
 # 5) schema (o worker tambem aplica sozinho com KILN_AUTO_MIGRATE=true)
 docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" < db/kiln.sql
 # 6) servicos
