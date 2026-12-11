@@ -61,6 +61,8 @@ services:
 
   agent-api:
     <<: *agent-common
+    environment:
+      REDIS_URL: ${REDIS_URL}
     command:
       - uvicorn
       - app.main:app
@@ -87,6 +89,8 @@ services:
   agent-worker:
     <<: *agent-common
     build: !reset null
+    environment:
+      DB_DSN: ${DB_DSN}
     command:
       - python
       - -m
