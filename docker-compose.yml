@@ -11,15 +11,15 @@ x-agent-common: &agent-common
   env_file:
     - .env
 
-  environment:
-    REDIS_HOST: redis
-    REDIS_PORT: "6379"
-    POSTGRES_HOST: postgres
-    POSTGRES_PORT: "5432"
-  extra_hosts:
-    - "host.docker.internal:host-gateway"  
+#  environment:
+#    REDIS_HOST: redis
+#    REDIS_PORT: "6379"
+#    POSTGRES_HOST: postgres
+#    POSTGRES_PORT: "5432"
+#  extra_hosts:
+#    - "host.docker.internal:host-gateway"  
 
-  networks: [assist]
+#  networks: [assist]
 
 services:
   postgres:
